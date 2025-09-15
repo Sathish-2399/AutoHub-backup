@@ -126,11 +126,11 @@ function NavBar() {
   return (
     <div className="fixed top-0 left-0 w-full h-[10%] bg-[#FAFAFA] border-b border-gray-200 z-50">
       <div className="flex justify-between items-center w-[90%] mx-auto h-full">
-        
+        <Link to="/" className="text-sm text-gray-600 hover:text-gray-900">
         <div className="flex items-center">
           <img className="h-12 w-auto" src={logo} alt="logoimg" />
         </div>
-
+        </Link>
         <div className="flex items-center w-[40%] border border-gray-300 rounded-full overflow-hidden bg-white shadow-sm">
           
           {/* Custom Styled Category Dropdown */}
