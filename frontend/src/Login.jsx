@@ -81,6 +81,7 @@ export default function Login() {
     window.location.href = `${API_BASE}/auth/google`;
   };
 
+
   return (
     <div className="w-full h-screen bg-[#FAFAFA] flex items-center justify-center">
       <div className="bg-white p-10 rounded-2xl shadow-lg w-full max-w-md border border-gray-200">
@@ -88,7 +89,6 @@ export default function Login() {
           Login
         </h2>
 
-        {/* Email input */}
         <div className="mb-6">
           <input
             type="text"
@@ -99,28 +99,28 @@ export default function Login() {
           />
         </div>
 
-        {/* Password input */}
         <div className="mb-0">
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter password"
-            className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400"
+            className="w-full px-4 py-3 rounded-xl border border-gray-300 
+                       focus:outline-none focus:ring-2 focus:ring-purple-400"
           />
         </div>
 
-        {/* Forgot password */}
-        <p className="text-right text-purple-700 py-4">
-          <Link to="/ForgotPassword" className="hover:underline">
-            Forgot Password?
-          </Link>
-        </p>
 
-        {/* Submit button */}
+        <p className="text-right text-purple-700 py-4">
+              <Link to="/ForgotPassword" className="hover:underline">
+              Forgot Password?
+              </Link>
+        </p>
+        {/* Submit Button */}
         <button
           onClick={handleSubmit}
-          className="w-full py-3 bg-purple-600 text-white font-semibold rounded-xl hover:bg-purple-700 transition duration-300"
+          className="w-full py-3 bg-purple-600 text-white font-semibold 
+                     rounded-xl hover:bg-purple-700 transition duration-300"
         >
           Submit
         </button>
@@ -134,15 +134,15 @@ export default function Login() {
         </button>
 
         {/* Register */}
+        {/* Extra Links */}
         <p className="text-center text-gray-600 mt-6">
           Don’t have an account?{" "}
           <Link to="/Register">
-            <button className="text-purple-600 font-semibold hover:underline">
-              Register
-            </button>
+          <button className="text-purple-600 font-semibold hover:underline">Register</button>
           </Link>
         </p>
       </div>
     </div>
   );
 }
+

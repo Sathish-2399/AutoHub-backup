@@ -23,6 +23,7 @@ function App() {
 }, []);
 
   return (
+  <Router>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/Register" element={<Register/>}/>
@@ -41,7 +42,8 @@ function App() {
         <Route path="/Subscription" element={<Subscription/>}/>
         <Route path="/ForgotPassword" element={<ForgotPassword/>}/>
       </Routes>
-  );
+
+  </Router>);
 }
 
 export default App;

@@ -49,7 +49,7 @@ function NavBar() {
 //     });
 // }, [userId, username, API_BASE, navigate]);
 
-useEffect(() => {
+  useEffect(() => {
     if (user && token) {
       axios
         .get(`${API_BASE}/users/${userId}`, {
@@ -68,8 +68,6 @@ useEffect(() => {
         });
     }
   }, []);
-
-
   const handleClickOutside = (e) => {
     if (
       !e.target.closest('.dropdown-container') && 
@@ -87,6 +85,7 @@ useEffect(() => {
   const handleAddCar = ()=>{
     navigate("/Subscription");
   }
+
 
 
   // const [filters, setFilters] = useState({
@@ -189,9 +188,9 @@ useEffect(() => {
           <div className="w-[10%]">
             <button
               onClick={handleAddCar}
-              className="bg-purple-700 text-white hover:bg-purple-800 p-[4%] rounded w-[80%]"
+              className="bg-purple-600 text-white hover:bg-purple-700 p-[4%] rounded w-[80%]"
             >
-              Add Car
+              Sell Your Car
             </button>
           </div>
         )}
@@ -239,6 +238,7 @@ useEffect(() => {
         onClick={() => {
           localStorage.removeItem("user");
           localStorage.removeItem("token");
+
           navigate("/");
         }}
         className="px-3 py-3 hover:bg-purple-50 hover:text-purple-700 cursor-pointer transition-colors duration-200"

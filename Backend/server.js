@@ -1,12 +1,10 @@
 import dotenv from "dotenv";
 dotenv.config();
-
 import express from "express";
 import cors from "cors";
 import Razorpay from "razorpay";
 import crypto from "crypto";
 import connectDB from "./db.js";
-
 import userRouter from "./routes/userRouter.js";
 import carRouter from "./routes/carRouter.js";
 import otpRouter from "./routes/otpRouter.js";
@@ -48,14 +46,13 @@ app.use(passport.session());
 // ---------------- Connect to MongoDB ---------------- //
 connectDB().catch((err) => console.error("MongoDB connection failed:", err.message));
 
-// ---------------- Routes ---------------- //
+// Routes
 app.use("/users", userRouter);
 app.use("/cars", carRouter);
 app.use("/otp", otpRouter);
 app.use("/uploadApi", uploadRoutes);
 app.use("/contact", contactRouter);
 
-// ---------------- Google OAuth Strategy ---------------- //
 passport.use(
   new GoogleStrategy(
     {
@@ -123,13 +120,10 @@ app.get(
 app.get("/auth/failure", (req, res) => {
   res.status(400).send("Google OAuth failed");
 });
-
-// ---------------- Razorpay Integration ---------------- //
 const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
   key_secret: process.env.RAZORPAY_KEY_SECRET,
 });
-
 app.post("/api/payment/create-order", async (req, res) => {
   try {
     const { amount } = req.body; // amount in paise
@@ -146,6 +140,7 @@ app.post("/api/payment/create-order", async (req, res) => {
   }
 });
 
+// 🔹 Verify payment API
 app.post("/api/payment/verify", (req, res) => {
   try {
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
@@ -167,7 +162,6 @@ app.post("/api/payment/verify", (req, res) => {
   }
 });
 
-// ---------------- Error Handler ---------------- //
 app.use((err, req, res, next) => {
   console.error("Error:", err.message);
   res.status(500).json({ error: err.message });
